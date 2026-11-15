@@ -18,16 +18,29 @@ def afficher_taches():
             print(f"{i + 1}. {taches[i]}")
 
 
+def rechercher_tache():
+    mot = input("Mot-clé à rechercher : ").strip().lower()
+    trouve = False
+    for i in range(len(taches)):
+        if mot in taches[i].lower():
+            print(f"{i + 1}. {taches[i]}")
+            trouve = True
+    if not trouve:
+        print("Aucune tâche trouvée.")
+
+
 choix = ""
 while choix != "0":
     print("\n=== GESTION DES TÂCHES ===")
-    print("1. Ajouter une tâche   2. Afficher   0. Quitter")
+    print("1. Ajouter une tâche   2. Afficher   3. Rechercher   0. Quitter")
     choix = input("Votre choix : ")
 
     if choix == "1":
         ajouter_tache()
     elif choix == "2":
         afficher_taches()
+    elif choix == "3":
+        rechercher_tache()
     elif choix == "0":
         print("Au revoir !")
     else:
