@@ -13,6 +13,8 @@ fichier : `main.py`.
   numéro, ou un message si la liste est vide.
 - **Quitter** : l'option 0 ferme le programme. Toute autre option inconnue
   affiche un message d'erreur.
+- **Rechercher une tâche** : un mot-clé est demandé et les tâches dont le
+  titre le contient sont affichées.
 
 ## Étapes réalisées
 
