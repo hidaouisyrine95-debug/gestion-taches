@@ -44,6 +44,21 @@ def modifier_tache():
         taches[indice] = nouveau_titre
         print("Tâche modifiée avec succès.")
 
+def supprimer_tache():
+    if len(taches) == 0:
+        print("Aucune tâche à supprimer.")
+        return
+    afficher_taches()
+    indice = demander_numero()
+    if indice is None:
+        return
+    confirmation = input(f"Supprimer « {taches[indice]} » ? (o/n) : ").strip().lower()
+    if confirmation == "o":
+        taches.pop(indice)
+        print("Tâche supprimée.")
+    else:
+        print("Suppression annulée.")
+
 
 def rechercher_tache():
     mot = input("Mot-clé à rechercher : ").strip().lower()
@@ -59,7 +74,7 @@ def rechercher_tache():
 choix = ""
 while choix != "0":
     print("\n=== GESTION DES TÂCHES ===")
-    print("1. Ajouter   2. Afficher   3. Rechercher   4. Modifier   0. Quitter")
+    print("1. Ajouter   2. Afficher   3. Rechercher   4. Modifier   5. Supprimer   0. Quitter")
     choix = input("Votre choix : ")
 
     if choix == "1":
@@ -70,6 +85,8 @@ while choix != "0":
         rechercher_tache()
     elif choix == "4":
         modifier_tache()
+    elif choix == "5":
+        supprimer_tache()
     elif choix == "0":
         print("Au revoir !")
     else:
