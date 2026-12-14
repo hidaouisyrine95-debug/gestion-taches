@@ -17,6 +17,33 @@ def afficher_taches():
         for i in range(len(taches)):
             print(f"{i + 1}. {taches[i]}")
 
+def demander_numero():
+    saisie = input("Numéro de la tâche : ").strip()
+    if not saisie.isdigit():
+        print("Veuillez entrer un numéro valide.")
+        return None
+    numero = int(saisie)
+    if numero < 1 or numero > len(taches):
+        print("Ce numéro n'existe pas.")
+        return None
+    return numero - 1
+
+
+def modifier_tache():
+    if len(taches) == 0:
+        print("Aucune tâche à modifier.")
+        return
+    afficher_taches()
+    indice = demander_numero()
+    if indice is None:
+        return
+    nouveau_titre = input("Nouveau titre : ").strip()
+    if nouveau_titre == "":
+        print("Le titre ne peut pas être vide.")
+    else:
+        taches[indice] = nouveau_titre
+        print("Tâche modifiée avec succès.")
+
 
 def rechercher_tache():
     mot = input("Mot-clé à rechercher : ").strip().lower()
@@ -32,7 +59,7 @@ def rechercher_tache():
 choix = ""
 while choix != "0":
     print("\n=== GESTION DES TÂCHES ===")
-    print("1. Ajouter une tâche   2. Afficher   3. Rechercher   0. Quitter")
+    print("1. Ajouter   2. Afficher   3. Rechercher   4. Modifier   0. Quitter")
     choix = input("Votre choix : ")
 
     if choix == "1":
@@ -41,6 +68,8 @@ while choix != "0":
         afficher_taches()
     elif choix == "3":
         rechercher_tache()
+    elif choix == "4":
+        modifier_tache()
     elif choix == "0":
         print("Au revoir !")
     else:
